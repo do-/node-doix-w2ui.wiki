@@ -47,8 +47,9 @@ In fact, this is the `db.model.createQuery` call, but with some additions:
 
 ## More about search filters.
 
-The base documentation on w2ui [types](https://w2ui.com/web/docs/2.0/w2grid.searches) and [operators](https://w2ui.com/web/docs/2.0/w2grid.operators) can be found at the developers' web site.
+The base documentation on w2ui [types](https://w2ui.com/web/docs/2.0/w2grid.searches) and [operators](https://w2ui.com/web/docs/2.0/w2grid.operators) can be found at the developers' web site. In this section, only special `doix-w2ui` features are described.
 
+### Operators
 `doix-w2ui` supports three extra operators: 
 
 |name|SQL operator|
@@ -58,3 +59,8 @@ The base documentation on w2ui [types](https://w2ui.com/web/docs/2.0/w2grid.sear
 |more!|>|
 
 Both standard `is` and local `is not` can be used with `value: null`, in which case they a mapped to `IS NULL` and `IS NOT NULL` respectively.
+
+### Date format
+For `type: 'date'`, string values are accepted in any numeric `DD ? MM ? YYYY` or `YYYY ? MM ? DD` format. They are all translated into ISO `YYYY-MM-DD` format.
+
+Any `<=` comparison with a date is replaced with strict `<` comparison with the next date. This makes sense for datetime values.
