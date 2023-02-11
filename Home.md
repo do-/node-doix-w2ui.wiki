@@ -57,3 +57,4 @@ The base documentation on w2ui [types](https://w2ui.com/web/docs/2.0/w2grid.sear
 |less!|<|
 |more!|>|
 
+Both standard `is` and local `is not` can be used with `value: null`, in which case they a mapped to `IS NULL` and `IS NOT NULL` respectively.
