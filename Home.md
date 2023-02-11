@@ -23,3 +23,17 @@ w2ui.plugInto (db)
 ```
 
 After that, each `db` instance injected into a [Job](https://github.com/do-/node-doix/wiki/Job) will have the `w2uiQuery` method described in the next section.
+
+# Using in application code
+
+```js
+select_users:    
+  async function () {
+    const query = db.w2uiQuery ([['users']], {order: ['label']})
+    const list = await db.getArray (query)
+    return {
+      all: list, 
+      cnt: list [Symbol.for ('count')], 
+      portion: query.options.limit
+    }
+  }
