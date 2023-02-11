@@ -1,3 +1,25 @@
 `doix-w2ui` is a [w2ui](https://w2ui.com/) adapter for the [doix](https://github.com/do-/node-doix) server platform.
 
 More specifically, this is a translator of [AJAX requests](https://w2ui.com/web/docs/2.0/grid#struct-request) coming from w2grid into [DbQuery](https://github.com/do-/node-doix-db/wiki/DbQuery) instances.
+
+# Installation
+```
+npm install doix-w2ui
+```
+
+# Initialization
+`doix-w2ui` is a plug in for database clients, such as [DbClientPg](https://github.com/do-/node-doix-db-postgresql/wiki/DbClientPg). It can be attached to any database connection pool by calling the `plugInto` method:
+
+```js
+const {DbPoolPg}   = require ('doix-db-postgresql')
+const w2ui = require ('doix-w2ui')
+
+const db = new DbPoolPg ({
+  db: conf.db,
+  logger: createLogger (conf, 'db'),
+})
+
+w2ui.plugInto (db)
+```
+
+After that, each `db` instance injected into a [Job](https://github.com/do-/node-doix/wiki/Job) will have the `w2uiQuery` method described in the next section.
