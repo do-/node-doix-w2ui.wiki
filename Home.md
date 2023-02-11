@@ -60,7 +60,9 @@ The base documentation on w2ui [types](https://w2ui.com/web/docs/2.0/w2grid.sear
 
 Both standard `is` and local `is not` can be used with `value: null`, in which case they a mapped to `IS NULL` and `IS NOT NULL` respectively.
 
-### Date format
+Search terms with `operator: 'between'` are replaced with 'more', 'less' or both, depending on values provided.
+
+### `date` type
 For `type: 'date'`, string values are accepted in any numeric `DD ? MM ? YYYY` or `YYYY ? MM ? DD` format. They are all translated into ISO `YYYY-MM-DD` format.
 
-Any `<=` comparison with a date is replaced with strict `<` comparison with the next date. This makes sense for datetime values.
+Any `<=` comparison with a date (original `operator: 'less'`; right part of `'between'`) is replaced with the strict `<` comparison with the next date. This makes sense for datetime values.
