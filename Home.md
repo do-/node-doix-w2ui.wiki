@@ -44,3 +44,16 @@ In fact, this is the `db.model.createQuery` call, but with some additions:
 * the `limit` and `offset` options are overridden with `this.rq.limit` and `this.rq.offset` respectively;
 * the `order` list is replaced with the translated `this.rq.sort`, if any (so the `order` passed in argument acts as a default value);
 * the 1st query table `filter` option is appended with the translated `this.rq.search`.
+
+## More about search filters.
+
+The base documentation on w2ui [types](https://w2ui.com/web/docs/2.0/w2grid.searches) and [operators](https://w2ui.com/web/docs/2.0/w2grid.operators) can be found at the developers' web site.
+
+`doix-w2ui` supports three extra operators: 
+
+|name|SQL operator|
+|-|-|
+|is not|<>|
+|less!|<|
+|more!|>|
+
