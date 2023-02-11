@@ -25,6 +25,7 @@ w2ui.plugInto (db)
 After that, each `db` instance injected into a [Job](https://github.com/do-/node-doix/wiki/Job) will have the `w2uiQuery` method described in the next section.
 
 # Using in application code
+With `doix-w2ui` plugged in, the `db` resource provides the `w2uiQuery` method having the same parameters as [DbModel.createQuery](https://github.com/do-/node-doix-db/wiki/DbModel#createquery):
 
 ```js
 select_users:    
@@ -37,3 +38,4 @@ select_users:
       portion: query.options.limit
     }
   }
+```
