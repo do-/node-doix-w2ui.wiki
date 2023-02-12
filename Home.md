@@ -30,6 +30,7 @@ With `doix-w2ui` plugged in, the `db` resource provides the `w2uiQuery` method h
 ```js
 select_users:    
   async function () {
+    const {db} = this
     const query = db.w2uiQuery ([['users']], {order: ['label']})
     const list = await db.getArray (query)
     return {
